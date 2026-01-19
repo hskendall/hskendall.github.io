@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Discover the Story Written in Your DNA</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    :root {
+      --primary: #2b6cb0;
+      --primary-light: #ebf4ff;
+      --accent: #38b2ac;
+      --text: #1a202c;
+      --muted: #4a5568;
+      --bg: #f7fafc;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(247, 250, 252, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .nav {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .logo {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 1.25rem;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--primary); }
+
+    .hero {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 3.5rem 1.5rem 3rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 2.5rem;
+      align-items: center;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 3vw + 1rem, 3rem);
+      margin-bottom: 1rem;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+    }
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease,
+        transform 0.1s ease;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: #2c5282;
+      transform: translateY(-1px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--primary);
+      border-color: #cbd5e0;
+    }
+    .btn-ghost:hover {
+      background: #edf2f7;
+      transform: translateY(-1px);
+    }
+    .hero-visual {
+      background: radial-gradient(circle at top left, #bee3f8, #ebf4ff 55%, #f7fafc);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      border: 1px solid #e2e8f0;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-visual::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background-image: radial-gradient(circle at 0 0, rgba(56, 178, 172, 0.18), transparent 55%),
+        radial-gradient(circle at 100% 0, rgba(66, 153, 225, 0.18), transparent 55%);
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .hero-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 1rem;
+      padding: 1.25rem 1.25rem 1rem;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12);
+      border: 1px solid #e2e8f0;
+    }
+    .hero-card h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--muted);
+      margin-bottom: 0.5rem;
+    }
+    .hero-card strong {
+      display: block;
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-bottom: 0.75rem;
+    }
+    .pill {
+      font-size: 0.75rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 999px;
+      background: #edf2f7;
+      color: #2d3748;
+    }
+    .hero-meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      margin-top: 0.75rem;
+    }
+
+    section {
+      padding: 3rem 1.5rem;
+    }
+    .section-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h2.section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.75rem;
+    }
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      max-width: 650px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+    }
+    .card {
+      background: #fff;
+      border-radius: 1rem;
+      padding: 1.5rem;
+      border: 1px solid #e2e8f0;
+    }
+    .card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+    ul {
+      list-style: none;
+    }
+    ul li {
+      position: relative;
+      padding-left: 1.2rem;
+      margin-bottom: 0.4rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    ul li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--accent);
+    }
+
+    .steps {
+      counter-reset: step;
+    }
+    .steps li {
+      padding-left: 2.1rem;
+      margin-bottom: 0.6rem;
+    }
+    .steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 1.4rem;
+      height: 1.4rem;
+      border-radius: 999px;
+      background: var(--primary);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      position: absolute;
+      left: 0;
+      top: 0.05rem;
+    }
+
+    .band {
+      background: var(--primary-light);
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .band .card {
+      background: #fff;
+    }
+
+    .cta {
+      text-align: center;
+      padding-bottom: 3.5rem;
+    }
+    .cta h2 {
+      font-size: 1.8rem;
+      margin-bottom: 0.75rem;
+    }
+    .cta p {
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
+
+    footer {
+      border-top: 1px solid #e2e8f0;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding-top: 2.5rem;
+      }
+      .hero-visual {
+        order: -1;
+      }
+      .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="logo">GenomeStory</div>
+      <nav class="nav-links">
+        <a href="#mission">Mission</a>
+        <a href="#offer">What We Offer</a>
+        <a href="#how">How It Works</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#cta">Get Started</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="top">
+      <div>
+        <h1>Discover the story written in your DNA</h1>
+        <p>
+          A modern platform for ancestry, traits, and wellness insights—turn your genetic code into
+          a clear, meaningful story about who you are and where you come from.
+        </p>
+        <div class="hero-buttons">
+          <a href="#cta" class="btn btn-primary">Order Your Kit</a>
+          <a href="#offer" class="btn btn-ghost">Explore Sample Reports</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <h2>Your DNA Snapshot</h2>
+          <strong>Welcome to your genome dashboard</strong>
+          <div class="pill-row">
+            <span class="pill">Ancestry</span>
+            <span class="pill">Traits</span>
+            <span class="pill">Wellness</span>
+            <span class="pill">Relatives</span>
+          </div>
+          <ul>
+            <li>Ethnicity breakdown by region</li>
+            <li>Potential DNA matches with relatives</li>
+            <li>Key wellness and lifestyle indicators</li>
+          </ul>
+          <div class="hero-meta">
+            <span>Secure • Encrypted</span>
+            <span>Science-backed insights</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mission -->
+    <section id="mission">
+      <div class="section-inner">
+        <h2 class="section-title">Our mission</h2>
+        <p class="section-subtitle">
+          Empower people with deeper self-knowledge through accessible, accurate DNA insights—always
+          delivered with clarity, care, and respect for your privacy.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>What drives us</h3>
+            <ul>
+              <li>Empower people with deeper self-knowledge through DNA insights</li>
+              <li>Make genetic discovery simple and trustworthy</li>
+              <li>Connect you to ancestry, traits, and health predispositions</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>How we operate</h3>
+            <ul>
+              <li>Provide secure, ethical, user-controlled data handling</li>
+              <li>Communicate results in plain, human language</li>
+              <li>Continuously improve as science evolves</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- What We Offer -->
+    <section id="offer" class="band">
+      <div class="section-inner">
+        <h2 class="section-title">What we offer</h2>
+        <p class="section-subtitle">
+          From ancestry to wellness, your DNA report is organized into clear sections you can explore
+          at your own pace.
+        </p>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Ancestry & family</h3>
+            <ul>
+              <li>Ancestry breakdown by region</li>
+              <li>DNA-based family matching</li>
+              <li>Family tree builder and shared DNA comparison</li>
+              <li>Migration patterns and historical context</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Traits & wellness</h3>
+            <ul>
+              <li>Genetic traits and characteristics</li>
+              <li>Wellness and lifestyle insights</li>
+              <li>Optional health-risk screening (non-diagnostic)</li>
+              <li>Nutrition and fitness tendencies based on your DNA</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section id="how">
+      <div class="section-inner">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-subtitle">
+          Getting started is simple. In just a few steps, your saliva sample becomes a secure,
+          interactive report you can explore anytime.
+        </p>
+        <div class="card">
+          <ul class="steps">
+            <li>Order your DNA kit</li>
+            <li>Provide a saliva sample</li>
+            <li>Mail it back in prepaid packaging</li>
+            <li>Receive results in your secure online dashboard</li>
+            <li>Explore ancestry, traits, and connections</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ancestry & Heritage / Family / Traits / Wellness -->
+    <section>
+      <div class="section-inner grid-2">
+        <div>
+          <h2 class="section-title">Ancestry & heritage</h2>
+          <p class="section-subtitle">
+            See how your story spans continents and generations with rich, map-based ancestry
+            insights.
+          </p>
+          <div class="card">
+            <ul>
+              <li>Detailed ethnicity estimates</li>
+              <li>Migration patterns over generations</li>
+              <li>Historical context for each region</li>
+              <li>Interactive world map visualization</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h2 class="section-title">Family connections</h2>
+          <p class="section-subtitle">
+            Discover relatives you may never have known about and build out your family tree.
+          </p>
+          <div class="card">
+            <ul>
+              <li>DNA-based relative matching</li>
+              <li>Family tree builder</li>
+              <li>Shared DNA comparison</li>
+              <li>Messaging tools to connect with matches</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="section-inner grid-2">
+        <div>
+          <h2 class="section-title">Traits & personal insights</h2>
+          <p class="section-subtitle">
+            Explore how your DNA may influence everyday traits—from taste and sleep to fitness and
+            more.
+          </p>
+          <div class="card">
+            <ul>
+              <li>Eye color likelihood</li>
+              <li>Taste sensitivity</li>
+              <li>Sleep patterns</li>
+              <li>Fitness tendencies</li>
+              <li>Personality-linked genetic markers (non-deterministic)</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h2 class="section-title">Wellness & health insights</h2>
+          <p class="section-subtitle">
+            Non-diagnostic, science-based indicators that can help inform conversations with your
+            healthcare providers.
+          </p>
+          <div class="card">
+            <ul>
+              <li>Carrier status for inherited conditions</li>
+              <li>Predisposition indicators (non-diagnostic)</li>
+              <li>Nutrition and lifestyle suggestions</li>
+              <li>Reports reviewed by certified genetic counselors</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy & UX -->
+    <section id="privacy">
+      <div class="section-inner grid-2">
+        <div>
+          <h2 class="section-title">Privacy & security</h2>
+          <p class="section-subtitle">
+            Your DNA is uniquely yours. We treat it with the highest standards of security and
+            control.
+          </p>
+          <div class="card">
+            <ul>
+              <li>User owns their DNA data</li>
+              <li>No data sharing without explicit consent</li>
+              <li>Bank-level encryption</li>
+              <li>Option to delete data permanently at any time</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h2 class="section-title">The user experience</h2>
+          <p class="section-subtitle">
+            A clean, intuitive dashboard makes complex genetics feel approachable and easy to
+            navigate.
+          </p>
+          <div class="card">
+            <ul>
+              <li>Clean, intuitive dashboard</li>
+              <li>Mobile-friendly design</li>
+              <li>Interactive visualizations</li>
+              <li>Regular report updates as science evolves</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Choose Us + CTA -->
+    <section>
+      <div class="section-inner grid-2">
+        <div>
+          <h2 class="section-title">Why choose us</h2>
+          <p class="section-subtitle">
+            We combine cutting-edge science with transparent practices and human-centered design.
+          </p>
+          <div class="card">
+            <ul>
+              <li>Higher accuracy through advanced sequencing</li>
+              <li>Transparent science and methodology</li>
+              <li>Ethical data practices</li>
+              <li>Exceptional customer support</li>
+              <li>Competitive pricing</li>
+            </ul>
+          </div>
+        </div>
+        <div id="cta" class="cta">
+          <h2>Start your DNA journey today</h2>
+          <p>
+            Order your kit, explore sample reports, and see how your DNA can illuminate your past,
+            present, and future.
+          </p>
+          <div class="hero-buttons" style="justify-content:center;">
+            <a href="#top" class="btn btn-primary">Order Your Kit</a>
+            <a href="#offer" class="btn btn-ghost">Explore Sample Reports</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> GenomeStory. All rights reserved.
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
